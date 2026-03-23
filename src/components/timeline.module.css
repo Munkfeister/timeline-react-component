@@ -1,0 +1,99 @@
+/* Container & track */
+.wrapper {
+  position: relative;
+  width: 100%;
+  padding: 40px 0 20px; /* space for labels/markers */
+}
+
+.track {
+  position: relative;
+  height: 40px;
+  background: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Selection */
+.selection {
+  position: absolute;
+  height: 100%;
+  background: rgba(0, 120, 200, 0.4);
+  border: 2px solid #0078c8;
+  border-radius: 4px;
+  cursor: grab;
+  z-index: 5;
+}
+
+/* Handles */
+.handle {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: #0078c8;
+  cursor: ew-resize;
+  z-index: 6;
+}
+
+/* Annotations */
+.annotation {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-right: 1px solid black;
+  pointer-events: auto; /* enable hover for tooltip */
+  z-index: 1; /* below selection */
+}
+
+.annotationTooltip {
+  position: fixed; /* absolute relative to viewport */
+  background: rgba(0,0,0,0.85);
+  color: white;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: pre-line;
+  pointer-events: none; /* allow selection dragging */
+  z-index: 1000; /* above everything */
+}
+
+.annotation:hover .annotationTooltip {
+  display: block;
+}
+
+/* Labels below track */
+.labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* Interval markers */
+.intervalMarkers {
+  position: absolute;
+  top: 22%;
+  width: 100%;
+  height: 20px;
+  z-index: 2;
+}
+
+.markerTick {
+  position: absolute;
+  height: 50px;
+  width: 1px;
+  border: 1px dashed #555;
+}
+
+.markerLabel {
+  position: absolute;
+  top: 52px;
+  font-size: 10px;
+  transform: translateX(-50%);
+}
+
+/* Readout */
+.readout {
+  margin-top: 50px;
+  font-size: 12px;
+}
